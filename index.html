@@ -71,6 +71,19 @@
   .ptot{font-size:11px;color:var(--dim);font-variant-numeric:tabular-nums}
   .ptot b{color:var(--green)}
   .mini{font-size:10.5px;color:#61708a;background:none;border:none;padding:4px 0;text-decoration:underline}
+  .deficit{font-size:11.5px;color:#9aa6ba;text-align:center;margin:0 0 12px}
+  .deficit b{color:var(--green)}
+  .wk{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:10px 11px;margin-bottom:9px}
+  .wk h3{margin:0 0 2px;font-size:13.5px;color:var(--gold);letter-spacing:.01em}
+  .wk .who{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin:0 0 6px}
+  .wk p{margin:0 0 5px;font-size:12.5px;color:#c3cddd;line-height:1.45}
+  .wk p:last-child{margin:0}
+  .wk .big{font-size:13px;color:var(--txt);font-weight:600}
+  .blk{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 11px;margin-bottom:9px}
+  .blk .ph{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin:0 0 4px;font-weight:700}
+  .blk ul{margin:0;padding-left:16px;font-size:12.5px;color:#c3cddd;line-height:1.5}
+  .blk li{margin-bottom:3px}
+  .blk li b{color:var(--txt)}
   .note{background:var(--panel2);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:10px;padding:10px 12px;margin:14px 0 0;font-size:12px;color:#c2ccdd;line-height:1.45}
   .note b{color:var(--txt)}
   .note p{margin:0 0 7px}.note p:last-child{margin:0}
@@ -85,8 +98,89 @@
   <div><b id="b-c">—</b><span>carbs</span></div>
   <div><b id="b-f">—</b><span>fat</span></div>
 </div>
+<p class="deficit">About <b>700 calories under maintenance</b> → roughly <b>1.3 lb a week</b>. Nothing here is set below 1,350.</p>
 <p class="how"><b>Tap a meal</b> to open the recipe. <b>×</b> takes an ingredient out, the grams are editable, and the search box adds anything — type “cheese” or “spray”. <b>Swap the protein</b> changes chicken for beef or turkey at the same weight. Everything saves on this phone, and a recipe you edit stays edited everywhere it appears. <button class="mini" id="resetall" style="display:none;margin-top:4px">reset all my edits</button></p>
 
+<h2>Your week</h2>
+
+<div class="wk">
+  <h3>Monday — run</h3>
+  <p class="who">no gym · work till 5:30/6</p>
+  <p class="big">20 minutes of intervals, 1.5 miles</p>
+  <p>5 minutes walking to warm up, then 1 minute jogging / 2 minutes walking, six times. Home by 6:15, shoes on by 6:30, dinner comes after — that's why dinner is the carb meal.</p>
+</div>
+
+<div class="wk">
+  <h3>Tuesday — gym A</h3>
+  <p class="who">30–45 minutes</p>
+  <p class="big">Full body, 3 sets each</p>
+  <p>5 min warm-up on the bike, then goblet squat 8, chest press 8, seated row 10, plank 30 seconds — three rounds, 45 seconds rest between. 3 minutes easy to finish.</p>
+</div>
+
+<div class="wk">
+  <h3>Wednesday — run</h3>
+  <p class="who">no gym · work till 5:30/6</p>
+  <p class="big">Same 20 minutes as Monday</p>
+  <p>Same intervals. If your legs are still sore from Tuesday, the run becomes a 20-minute walk — that still counts, and it's better than skipping.</p>
+</div>
+
+<div class="wk">
+  <h3>Thursday — gym B</h3>
+  <p class="who">30–45 minutes</p>
+  <p class="big">Full body, 3 sets each</p>
+  <p>5 min warm-up, then Romanian deadlift 8, shoulder press 8, lat pulldown 10, split squat 8 each leg — three rounds. Add a little weight to anything that felt easy.</p>
+</div>
+
+<div class="wk">
+  <h3>Friday — gym C</h3>
+  <p class="who">30–45 minutes</p>
+  <p class="big">Conditioning, this is the stamina day</p>
+  <p>10 minutes on the bike: 30 seconds hard, 90 seconds easy, five times. Then farmer carry 40 steps × 3, step-ups 10 each leg × 3, dead bugs 10 × 3. This is the session that makes Monday's run feel easier.</p>
+</div>
+
+<div class="wk">
+  <h3>Saturday — walk</h3>
+  <p class="who">optional, 30–45 minutes</p>
+  <p>Easy walk with the family. Not training — recovery that doesn't feel like it.</p>
+</div>
+
+<div class="wk">
+  <h3>Sunday — rest and prep</h3>
+  <p class="who">the session that makes the week work</p>
+  <p>90 minutes in the kitchen: twelve egg muffins, a tray of thighs, roasted vegetables, a pot of chili. Then weigh yourself, same scale, before you eat.</p>
+</div>
+
+<h2>Stamina build</h2>
+
+<div class="blk">
+  <p class="ph">The run, over eight weeks</p>
+  <ul>
+    <li><b>Weeks 1–2:</b> 1 min jog / 2 min walk × 6 — 20 minutes, about 1.5 miles</li>
+    <li><b>Weeks 3–4:</b> 2 min jog / 1 min walk × 6 — same time, more running</li>
+    <li><b>Weeks 5–6:</b> 3 min jog / 1 min walk × 5 — about 2 miles</li>
+    <li><b>Weeks 7–8:</b> one full mile, no walk breaks. Then add a minute a week.</li>
+  </ul>
+</div>
+
+<div class="blk">
+  <p class="ph">The one rule</p>
+  <ul>
+    <li>Run slow enough to talk in full sentences. If you can't, walk 30 seconds and start again — that is the whole method, and it's why beginners who slow down end up running further than the ones who push.</li>
+    <li>Stamina comes from showing up three times a week for two months, not from any single hard session. The minimum version — 10 minutes on the bike, or one slow mile — is never zero.</li>
+    <li>Never miss twice. One missed Monday is a week; two is a habit.</li>
+  </ul>
+</div>
+
+<div class="blk">
+  <p class="ph">Eating around training</p>
+  <ul>
+    <li>On the five training days you can add <b>100 calories</b> — 15 g almonds with 100 g pineapple at the evening slot — and you'd still be losing about 1.2 lb a week.</li>
+    <li><b>Never eat less because you missed a workout.</b> The plan is sized for a normal week, not a perfect one.</li>
+    <li>Ravenous after the gym is normal in week one. Answer it with protein and the evening slot, not a second dinner.</li>
+  </ul>
+</div>
+
+<h2>The food</h2>
 <div id="days"></div>
 
 <div class="note">
