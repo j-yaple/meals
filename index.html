@@ -71,6 +71,38 @@
   .ptot{font-size:11px;color:var(--dim);font-variant-numeric:tabular-nums}
   .ptot b{color:var(--green)}
   .mini{font-size:10.5px;color:#61708a;background:none;border:none;padding:4px 0;text-decoration:underline}
+  .wkh{display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .wkh h3{margin:0}
+  .tick{font-size:11px;font-weight:700;padding:6px 10px;border-radius:14px;border:1px solid #3a4a63;background:#1d2836;color:#c8d2e2;white-space:nowrap}
+  .tick.on{background:#163a28;border-color:#2c6b48;color:#7ee2a8}
+  .wk.done{opacity:.6}
+  .restp{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#5f6b80}
+  .exlist{margin:8px 0 4px}
+  .ex{border-top:1px solid #1b2431;padding:7px 0 5px}
+  .ex:first-child{border-top:none}
+  .exh1{display:flex;justify-content:space-between;gap:8px;font-size:12.5px}
+  .exl{color:var(--txt)}
+  .exs{font-size:10.5px;color:#7b8aa0;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .exb{display:flex;align-items:center;gap:5px;margin-top:4px;flex-wrap:wrap}
+  .tw,.tr{width:48px;padding:5px 4px;text-align:right;font-size:12.5px;font-variant-numeric:tabular-nums;color:var(--txt);background:#0c1420;border:1px solid #2b3648;border-radius:7px}
+  .tr{width:42px}
+  .tw:focus,.tr:focus,.bi:focus{outline:2px solid var(--gold)}
+  .exd{font-size:10.5px;color:#61708a;flex:1 1 100%}
+  .note2{font-size:11.5px;color:#8b98ae;margin:6px 0 0;line-height:1.4}
+  .wsum{font-size:11.5px;color:#9aa6ba;margin:0 0 9px;text-align:center}
+  .wsum b{color:var(--green)}
+  .bg{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+  .bg label{flex:1 1 44%;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+  .bgi{display:flex;align-items:center;gap:4px;margin-top:3px}
+  .bi{width:100%;padding:6px 8px;text-align:right;font-size:13px;color:var(--txt);background:#0c1420;border:1px solid #2b3648;border-radius:7px}
+  .btab{width:100%;border-collapse:collapse;font-size:11px;font-variant-numeric:tabular-nums;margin-top:8px}
+  .btab th{text-align:right;color:#5f6b80;font-weight:600;font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;padding:0 0 4px}
+  .btab th:first-child,.btab td:first-child{text-align:left}
+  .btab td{padding:4px 0;border-top:1px solid #1b2431;color:#c3cddd}
+  .prog{font-size:11.5px;color:#c3cddd}
+  .prog div{display:flex;justify-content:space-between;gap:8px;border-top:1px solid #1b2431;padding:4px 0}
+  .prog div:first-child{border-top:none}
+  .prog b{color:var(--green);font-variant-numeric:tabular-nums}
   .deficit{font-size:11.5px;color:#9aa6ba;text-align:center;margin:0 0 12px}
   .deficit b{color:var(--green)}
   .wk{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:10px 11px;margin-bottom:9px}
@@ -91,7 +123,7 @@
 </style></head>
 <body><div class="wrap">
 <h1>Two weeks — recipes &amp; macros</h1>
-<p class="sub">Every meal opens into a recipe. Search, remove, swap the protein — the numbers follow.</p>
+<p class="sub">Two weeks of food, one week of training, and a log that remembers both.</p>
 <div class="band" id="band">
   <div><b id="b-k">—</b><span>calories</span></div>
   <div><b id="b-p">—</b><span>protein</span></div>
@@ -102,61 +134,25 @@
 <p class="how"><b>Tap a meal</b> to open the recipe. <b>×</b> takes an ingredient out, the grams are editable, and the search box adds anything — type “cheese” or “spray”. <b>Swap the protein</b> changes chicken for beef or turkey at the same weight. Everything saves on this phone, and a recipe you edit stays edited everywhere it appears. <button class="mini" id="resetall" style="display:none;margin-top:4px">reset all my edits</button></p>
 
 <h2>Your week</h2>
+<p class="wsum" id="wsum"></p>
+<div id="week"></div>
 
+<h2>Body</h2>
 <div class="wk">
-  <h3>Monday — rest</h3>
-  <p class="who">11–12 hour work day</p>
-  <p class="big">Nothing scheduled. That's the plan, not a gap in it.</p>
-  <p>Walk to the car, walk after dinner if you have anything left, go to bed. Two long days a week are why the other five can be good ones.</p>
+  <h3>This week's numbers</h3>
+  <p class="who">Sunday morning · before you eat · same scale</p>
+  <div class="bg" id="binputs"></div>
 </div>
-
 <div class="wk">
-  <h3>Tuesday — glutes and legs</h3>
-  <p class="who">gym · 40 minutes</p>
-  <p class="big">Hip thrust 3×10 · RDL 3×8 · split squat 3×8 each · step-ups 3×10 each · band abduction 3×20</p>
-  <p>5 minutes on the bike first. Hip thrust and Romanian deadlift go first, while you're fresh — those are what actually build the glutes. Hips back, ribs down, squeeze hard at the top.</p>
-</div>
-
-<div class="wk">
-  <h3>Wednesday — rest</h3>
-  <p class="who">11–12 hour work day</p>
-  <p class="big">Nothing scheduled.</p>
-  <p>Same as Monday. If your legs are still sore from Tuesday, that soreness gets to sit there and heal — that's what makes Thursday and Friday work.</p>
-</div>
-
-<div class="wk">
-  <h3>Thursday — back and arms</h3>
-  <p class="who">gym · 35–40 minutes</p>
-  <p class="big">Lat pulldown 3×10 · seated row 3×10 · chest press 3×8 · shoulder press 3×8 · curls 2×12 · triceps 2×12</p>
-  <p>Pull before you push — back first, because that's the shape you're after and the part almost everyone skips. Curls and triceps last, two sets each, quick.</p>
-</div>
-
-<div class="wk">
-  <h3>Friday — glutes, core, conditioning</h3>
-  <p class="who">gym · 40–45 minutes</p>
-  <p class="big">Hip thrust or glute bridge 3×12 · farmer carry 3×40 steps · plank 3×40 sec · dead bug 3×10 each · bike 30 sec hard / 90 sec easy ×5</p>
-  <p>Second glute day of the week, plus the core work and the one conditioning piece. This is the session that makes Saturday's run feel easier.</p>
-</div>
-
-<div class="wk">
-  <h3>Saturday — run</h3>
-  <p class="who">daylight · about 25 minutes</p>
-  <p class="big">5 min walk, then 1 min jog / 2 min walk ×6, 5 min walk</p>
-  <p>Outside if the weather cooperates, treadmill is fine if it doesn't. Daylight is free on a Saturday, which is exactly why the runs live here and not on a Tuesday night in December.</p>
-</div>
-
-<div class="wk">
-  <h3>Sunday — run, then prep</h3>
-  <p class="who">morning run · afternoon in the kitchen</p>
-  <p class="big">Same intervals, easy pace</p>
-  <p>Run before you eat, then weigh in on the same scale, then 90 minutes of prep: twelve egg muffins, a tray of thighs, roasted vegetables, a pot of chili. Slower than Saturday is correct — Sunday is the easy one.</p>
+  <h3>Since you started</h3>
+  <div id="bsum"></div>
 </div>
 
 <div class="blk">
   <p class="ph">What builds what</p>
   <ul>
-    <li><b>Glutes — two loaded days a week</b> and a little more weight or one more rep every week. This is the one thing on the list that grows instead of shrinks, and protein is what feeds it, which is why the plan now sits at <b>137 g</b>.</li>
-    <li><b>Stomach — the deficit does this, not situps.</b> You can't choose where fat leaves, and the belly is usually last. Planks and carries build the muscle underneath so it's flat when the fat goes, but expect it to lag 6–8 weeks behind your legs. Chasing it with more ab work is the most common way women quit.</li>
+    <li><b>Glutes — two loaded days a week</b> and a little more weight or one more rep every week. This is the one thing on the list that grows instead of shrinks, and protein is what feeds it, which is why the plan sits at <b>137 g</b>.</li>
+    <li><b>Stomach — the deficit does this, not situps.</b> You can't choose where fat leaves, and the belly is usually last. Planks and carries build the muscle underneath so it's flat when the fat goes, but expect it to lag 6–8 weeks behind your legs.</li>
     <li><b>Arms and back —</b> rows, pulldowns and presses twice a week is plenty. The muscle is there; it shows when the layer over it thins.</li>
     <li><b>Thighs —</b> split squats and step-ups hard enough that you're breathing. They'll feel fuller before they look smaller — that's water and new muscle, not failure.</li>
   </ul>
@@ -168,8 +164,13 @@
     <li><b>Weeks 1–2:</b> light, two sets, learn the movement. You should finish thinking "I could do more."</li>
     <li><b>Weeks 3–4:</b> add the third set.</li>
     <li><b>Week 5 on:</b> add weight or a rep every week and stop two reps short of failure.</li>
-    <li>Two seconds down on every rep. That tempo is where glutes and thighs actually get built.</li>
+    <li>Two seconds down on every rep. That's where glutes and thighs actually get built.</li>
   </ul>
+</div>
+
+<div class="blk">
+  <p class="ph">Where your lifts started</p>
+  <div class="prog" id="prog"></div>
 </div>
 
 <h2>Stamina build</h2>
@@ -431,6 +432,146 @@ document.addEventListener('click', e => {
   meal.classList.toggle('open');
   if (meal.classList.contains('open')) { refreshPanel(meal); recalc(); }
 });
+
+
+/* ---------- training tracker ---------- */
+const TKEY='jessica-train-v1';
+let TD={sessions:{},lifts:{},body:{}};
+try{const raw=localStorage.getItem(TKEY);if(raw){const o=JSON.parse(raw)||{};TD.sessions=o.sessions||{};TD.lifts=o.lifts||{};TD.body=o.body||{};}}catch(e){}
+function tsave(){try{localStorage.setItem(TKEY,JSON.stringify(TD));}catch(e){}}
+function isoWeek(d){const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));const day=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-day);const y=t.getUTCFullYear();const w1=new Date(Date.UTC(y,0,4));const wk=1+Math.round(((t-w1)/86400000-3+(w1.getUTCDay()||7))/7);return y+'-W'+String(wk).padStart(2,'0');}
+const TWEEK=isoWeek(new Date());
+const MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function mondayOf(weekStr){
+  const y=+weekStr.slice(0,4), w=+weekStr.split('W')[1];
+  const jan4=new Date(Date.UTC(y,0,4));
+  const mon=new Date(jan4.getTime()-((jan4.getUTCDay()||7)-1)*86400000+(w-1)*7*86400000);
+  return MONTHS[mon.getUTCMonth()]+' '+mon.getUTCDate();
+}
+const TRAIN=[
+ {d:'mon',name:'Monday',type:'rest',who:'11–12 hour work day',big:'Nothing scheduled. That is the plan, not a gap in it.',note:'Walk to the car, walk after dinner if you have anything left, go to bed.'},
+ {d:'tue',name:'Tuesday',title:'glutes and legs',type:'gym',who:'gym · 40 minutes',
+  big:'Hip thrust · RDL · split squat · step-ups · band abduction',
+  note:'Bike 5 minutes first. Hip thrust and Romanian deadlift go first, while you are fresh — those build the glutes. Hips back, ribs down, squeeze hard at the top.',
+  ex:[{k:'hipthrust',label:'Hip thrust',sets:3,reps:10},{k:'rdl',label:'Romanian deadlift',sets:3,reps:8},
+      {k:'split',label:'Split squat',sets:3,reps:8,each:1},{k:'stepup',label:'Step-ups',sets:3,reps:10,each:1},
+      {k:'abduct',label:'Band abduction',sets:3,reps:20,bw:1}]},
+ {d:'wed',name:'Wednesday',type:'rest',who:'11–12 hour work day',big:'Nothing scheduled.',note:'Same as Monday. Sore legs from Tuesday get to heal — that is what makes Thursday and Friday work.'},
+ {d:'thu',name:'Thursday',title:'back and arms',type:'gym',who:'gym · 35–40 minutes',
+  big:'Lat pulldown · seated row · chest press · shoulder press · curls · triceps',
+  note:'Pull before you push. Back first, because that is the shape you are after and the part almost everyone skips. Curls and triceps last, two sets each.',
+  ex:[{k:'pulldown',label:'Lat pulldown',sets:3,reps:10},{k:'row',label:'Seated row',sets:3,reps:10},
+      {k:'chest',label:'Chest press',sets:3,reps:8},{k:'press',label:'Shoulder press',sets:3,reps:8},
+      {k:'curl',label:'Biceps curl',sets:2,reps:12},{k:'tri',label:'Triceps pushdown',sets:2,reps:12}]},
+ {d:'fri',name:'Friday',title:'glutes, core, conditioning',type:'gym',who:'gym · 40–45 minutes',
+  big:'Hip thrust · farmer carry · plank · dead bug · bike intervals',
+  note:'Second glute day, the core work, and the one conditioning piece. This is what makes Saturday\'s run feel easier.',
+  ex:[{k:'hipthrust',label:'Hip thrust or bridge',sets:3,reps:12},{k:'carry',label:'Farmer carry (steps)',sets:3,reps:40},
+      {k:'plank',label:'Plank (seconds)',sets:3,reps:40,bw:1},{k:'deadbug',label:'Dead bug',sets:3,reps:10,bw:1},
+      {k:'bike',label:'Bike 30 sec hard / 90 sec easy',sets:5,reps:1,bw:1}]},
+ {d:'sat',name:'Saturday',title:'run',type:'run',who:'daylight · about 25 minutes',
+  big:'5 min walk, then 1 min jog / 2 min walk × 6, 5 min walk',
+  note:'Outside if the weather cooperates, treadmill if it does not. Daylight is free on a Saturday — that is why the runs live here.'},
+ {d:'sun',name:'Sunday',title:'run, then prep',type:'run',who:'morning run · afternoon in the kitchen',
+  big:'Same intervals, easy pace',
+  note:'Run before you eat, then weigh in, then 90 minutes of prep. Slower than Saturday is correct — Sunday is the easy one.'}
+];
+function sessDone(d){return !!((TD.sessions[TWEEK]||{})[d]);}
+function toggleSess(d){TD.sessions[TWEEK]=TD.sessions[TWEEK]||{};if(TD.sessions[TWEEK][d])delete TD.sessions[TWEEK][d];else TD.sessions[TWEEK][d]=1;tsave();renderWeek();}
+function liftNow(k){return (TD.lifts[k]||{})[TWEEK]||null;}
+function liftLast(k){const r=TD.lifts[k]||{};const w=Object.keys(r).filter(x=>x!==TWEEK).sort();for(let i=w.length-1;i>=0;i--){const v=r[w[i]];if(v&&v.w)return {wk:w[i],w:v.w,r:v.r};}return null;}
+function liftFirst(k){const r=TD.lifts[k]||{};const w=Object.keys(r).sort();for(const x of w){if(r[x]&&r[x].w)return r[x];}return null;}
+function liftBest(k){const r=TD.lifts[k]||{};const w=Object.keys(r).sort();let best=null;for(const x of w){if(r[x]&&r[x].w&&(!best||r[x].w>best.w))best={wk:x,w:r[x].w,r:r[x].r};}return best;}
+function hint(k){
+  const now=liftNow(k)||{},first=liftFirst(k),last=liftLast(k);
+  if(now.w&&first&&first.w){const d=Math.round(now.w-first.w);return d>0?'+'+d+' lb since week 1':(d<0?d+' lb since week 1':'same as week 1');}
+  if(last)return 'last time: '+last.w+' lb × '+last.r;
+  return 'first time — pick a weight you can do clean';
+}
+function exRow(e){
+  const now=liftNow(e.k)||{},last=liftLast(e.k);
+  const phw=now.w!==undefined?now.w:(last?last.w:'');
+  const phr=now.r!==undefined?now.r:(last?last.r:'');
+  let h='<div class="ex" data-k="'+e.k+'"><div class="exh1"><span class="exl">'+e.label+'</span><span class="exs">'+(e.each?'each leg · ':'')+e.sets+' × '+e.reps+'</span></div>';
+  if(e.bw){h+='<div class="exb"><span class="exd">no weight to log — just tick the session when you are done</span></div>';}
+  else{h+='<div class="exb"><input class="tw" type="number" inputmode="decimal" step="5" min="0" value="'+(now.w!==undefined?now.w:'')+'" placeholder="'+phw+'"><span class="u">lb</span><input class="tr" type="number" inputmode="numeric" step="1" min="0" value="'+(now.r!==undefined?now.r:'')+'" placeholder="'+phr+'"><span class="u">reps</span><span class="exd">'+hint(e.k)+'</span></div>';}
+  return h+'</div>';
+}
+function renderWeek(){
+  const sessions=TRAIN.filter(x=>x.type!=='rest');
+  const done=sessions.filter(x=>sessDone(x.d)).length;
+  const prev=Object.keys(TD.sessions).filter(w=>w!==TWEEK).sort();
+  let prevTxt='';
+  if(prev.length){const p=TD.sessions[prev[prev.length-1]];const n=Object.keys(p).filter(k=>p[k]).length;if(n)prevTxt=' · last week '+n+' of '+sessions.length;}
+  document.getElementById('wsum').innerHTML='<b>'+done+' of '+sessions.length+'</b> sessions done · week of '+mondayOf(TWEEK)+prevTxt;
+  let h='';
+  TRAIN.forEach(x=>{
+    const dn=sessDone(x.d);
+    h+='<div class="wk'+(dn?' done':'')+'" data-day="'+x.d+'">';
+    h+='<div class="wkh"><h3>'+x.name+(x.title?' — '+x.title:'')+'</h3>'+(x.type==='rest'?'<span class="restp">rest</span>':'<button class="tick'+(dn?' on':'')+'" data-day="'+x.d+'">'+(dn?'✓ done':'mark done')+'</button>')+'</div>';
+    h+='<p class="who">'+x.who+'</p>';
+    h+='<p class="big">'+x.big+'</p>';
+    if(x.ex)h+='<div class="exlist">'+x.ex.map(exRow).join('')+'</div>';
+    h+='<p class="note2">'+x.note+'</p></div>';
+  });
+  document.getElementById('week').innerHTML=h;
+  renderProgress();
+}
+function renderProgress(){
+  const el=document.getElementById('prog');if(!el)return;
+  const seen={},rows=[];
+  TRAIN.forEach(x=>{(x.ex||[]).forEach(e=>{if(e.bw||seen[e.k])return;seen[e.k]=1;
+    const f=liftFirst(e.k),b=liftBest(e.k);
+    if(f&&b){const d=b.w-f.w;rows.push('<div><span>'+e.label+'</span><b>'+(d>0?f.w+' → '+b.w+' lb (+'+d+')':b.w+' lb so far')+'</b></div>');}
+  });});
+  el.innerHTML=rows.length?rows.join(''):'<div><span>Log a weight on any lift and your progression shows up here.</span></div>';
+}
+const BODYF=[['weight','Weight','lb'],['waist','Waist','in'],['hips','Hips','in'],['thigh','Thigh','in'],['arm','Arm','in']];
+function renderBody(){
+  const cur=TD.body[TWEEK]||{};
+  let h='';
+  BODYF.forEach(([k,l,u])=>{h+='<label>'+l+'<span class="bgi"><input class="bi" data-b="'+k+'" type="number" inputmode="decimal" step="0.1" min="0" value="'+(cur[k]!==undefined?cur[k]:'')+'"><span class="u">'+u+'</span></span></label>';});
+  document.getElementById('binputs').innerHTML=h;
+  renderBodySummary();
+}
+function renderBodySummary(){
+  const el=document.getElementById('bsum');if(!el)return;
+  const wks=Object.keys(TD.body).sort();
+  if(!wks.length){el.innerHTML='<p class="note2">Nothing logged yet. Put this week\'s numbers in above after you weigh in — waist at the navel, hips at the widest point, thigh at mid-thigh, arm at the bicep.</p>';return;}
+  const f=TD.body[wks[0]],l=TD.body[wks[wks.length-1]];
+  const parts=[];
+  BODYF.forEach(([k,lbl,u])=>{if(f[k]&&l[k]){const d=l[k]-f[k];if(Math.abs(d)>0.04)parts.push(lbl.toLowerCase()+' '+(d>0?'+':'')+(Math.round(d*10)/10)+' '+u);}});
+  let h='<p class="big">'+(parts.length?parts.join(' · '):'no change yet')+'</p>';
+  if(wks[0]===wks[wks.length-1])h+='<p class="note2">First entry — this is your starting line.</p>';
+  h+='<table class="btab"><tr><th>week</th><th>wt</th><th>waist</th><th>hips</th><th>thigh</th><th>arm</th></tr>';
+  wks.slice(-6).reverse().forEach(w=>{const r=TD.body[w];h+='<tr><td>'+mondayOf(w)+'</td>'+['weight','waist','hips','thigh','arm'].map(k=>'<td>'+(r[k]?r[k]:'—')+'</td>').join('')+'</tr>';});
+  h+='</table>';
+  el.innerHTML=h;
+}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('.tick');
+  if(t){toggleSess(t.dataset.day);}
+});
+document.addEventListener('input',e=>{
+  const ex=e.target.closest('.ex');
+  if(ex&&(e.target.classList.contains('tw')||e.target.classList.contains('tr'))){
+    const k=ex.dataset.k;
+    TD.lifts[k]=TD.lifts[k]||{};
+    const cur=Object.assign({},TD.lifts[k][TWEEK]||{});
+    if(e.target.classList.contains('tw'))cur.w=+e.target.value||0;else cur.r=+e.target.value||0;
+    TD.lifts[k][TWEEK]=cur;tsave();
+    const d=ex.querySelector('.exd');if(d)d.textContent=hint(k);
+    renderProgress();return;
+  }
+  if(e.target.classList.contains('bi')){
+    TD.body[TWEEK]=TD.body[TWEEK]||{d:new Date().toISOString().slice(0,10)};
+    TD.body[TWEEK][e.target.dataset.b]=+e.target.value||0;
+    tsave();renderBodySummary();
+  }
+});
+renderWeek();
+renderBody();
+/* ---------- end training tracker ---------- */
 
 buildDays();
 recalc();
