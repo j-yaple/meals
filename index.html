@@ -142,6 +142,7 @@
   <h3>This week's numbers</h3>
   <p class="who">Sunday morning · before you eat · same scale</p>
   <div class="bg" id="binputs"></div>
+  <p class="note2">Waist at the narrowest point, which for you is above the navel. Hips at the widest. Tape snug against the skin, breathe out normally, don't pull your stomach in — and measure the same spot every week, even if a different one looks better on the day.</p>
 </div>
 <div class="wk">
   <h3>Since you started</h3>
@@ -526,7 +527,7 @@ function renderProgress(){
   });});
   el.innerHTML=rows.length?rows.join(''):'<div><span>Log a weight on any lift and your progression shows up here.</span></div>';
 }
-const BODYF=[['weight','Weight','lb'],['waist','Waist','in'],['hips','Hips','in'],['thigh','Thigh','in'],['arm','Arm','in']];
+const BODYF=[['weight','Weight','lb'],['waist','Waist · narrowest','in'],['hips','Hips · widest','in'],['thigh','Thigh · mid','in'],['arm','Arm · bicep','in']];
 function renderBody(){
   const cur=TD.body[TWEEK]||{};
   let h='';
@@ -537,7 +538,7 @@ function renderBody(){
 function renderBodySummary(){
   const el=document.getElementById('bsum');if(!el)return;
   const wks=Object.keys(TD.body).sort();
-  if(!wks.length){el.innerHTML='<p class="note2">Nothing logged yet. Put this week\'s numbers in above after you weigh in — waist at the navel, hips at the widest point, thigh at mid-thigh, arm at the bicep.</p>';return;}
+  if(!wks.length){el.innerHTML='<p class="note2">Nothing logged yet. Put this week\'s numbers in above after you weigh in — waist at the narrowest point — for you, above the navel — hips at the widest point, thigh at mid-thigh, arm at the bicep. Same spot every week, tape snug, breathe out, don\'t pull your stomach in.</p>';return;}
   const f=TD.body[wks[0]],l=TD.body[wks[wks.length-1]];
   const parts=[];
   BODYF.forEach(([k,lbl,u])=>{if(f[k]&&l[k]){const d=l[k]-f[k];if(Math.abs(d)>0.04)parts.push(lbl.toLowerCase()+' '+(d>0?'+':'')+(Math.round(d*10)/10)+' '+u);}});
