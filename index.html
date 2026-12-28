@@ -2,410 +2,244 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0e1420">
-<title>Two weeks, approved</title>
+<title>Two weeks — recipes &amp; macros</title>
 <style>
-  :root{--bg:#0e1420;--panel:#151d2b;--line:#232e42;--txt:#e8edf6;--dim:#8b98ae;--gold:#f7993c;--green:#57d68a}
-  *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--txt);
-    font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
-    padding:calc(14px + env(safe-area-inset-top)) 14px calc(24px + env(safe-area-inset-bottom));}
-  .wrap{max-width:520px;margin:0 auto}
-  h1{font-size:23px;margin:0 0 2px;letter-spacing:-.4px}
-  .sub{color:var(--dim);font-size:13px;margin:0 0 12px}
-  .band{display:flex;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 6px;margin-bottom:10px}
+  :root{--bg:#0e1420;--panel:#151d2b;--panel2:#111a27;--line:#232e42;--txt:#e8edf6;--dim:#8b98ae;--gold:#f7993c;--green:#57d68a;--red:#e2705c}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    padding:calc(12px + env(safe-area-inset-top)) 12px calc(40px + env(safe-area-inset-bottom));}
+  .wrap{max-width:540px;margin:0 auto}
+  h1{font-size:22px;margin:0 0 2px;letter-spacing:-.4px}
+  .sub{color:var(--dim);font-size:12.5px;margin:0 0 12px}
+  .band{display:flex;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:9px 4px;margin-bottom:9px}
   .band div{flex:1;text-align:center}
   .band b{display:block;font-size:15px;font-variant-numeric:tabular-nums}
-  .band span{font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:var(--dim)}
-  .hand{font-size:11.5px;color:#8b98ae;background:#131c29;border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:0 0 10px;line-height:1.4}
-  .chips{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 16px}
-  .chips span{font-size:11px;color:#c8d2e2;background:#1b2434;border:1px solid var(--line);border-radius:20px;padding:3px 9px}
-  .chips span.out{color:#f0b9a0;border-color:#3a2a26;background:#221a18}
-  h2{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:18px 0 8px;font-weight:800}
-  .day{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:10px 11px 9px;margin-bottom:9px}
-  .dh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
-  .dn{font-weight:800;font-size:13.5px;color:var(--gold);letter-spacing:.02em}
-  .tot{font-size:11.5px;color:var(--dim);font-variant-numeric:tabular-nums}
-  .row{padding:6px 0;border-top:1px solid #1c2636}
-  .row:first-of-type{border-top:none}
-  .slot{display:block;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
-  .nm{display:block;font-size:14px;line-height:1.3;margin:1px 0 2px}
-  .port{display:block;font-size:11px;color:#7b8aa0;line-height:1.35;margin:0 0 3px}
-  .mac{display:block;font-size:11px;color:var(--dim);font-variant-numeric:tabular-nums}
-  .mac b{color:var(--green);font-weight:700}
-  .dt{margin-top:7px;padding-top:6px;border-top:1px solid #1c2636;font-size:11px;color:var(--dim);font-variant-numeric:tabular-nums}
-  .dt b{color:var(--green)}
-  .note{background:#131c29;border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:10px;padding:10px 12px;margin:16px 0 0;font-size:12.5px;color:#c2ccdd}
+  .band span{font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+  .how{font-size:11.5px;color:#9aa6ba;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-bottom:12px;line-height:1.45}
+  .how b{color:var(--txt)}
+  h2{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:20px 0 8px;font-weight:800}
+  .day{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:9px 10px 8px;margin-bottom:9px}
+  .dh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px}
+  .dn{font-weight:800;font-size:13.5px;color:var(--gold)}
+  .dtot{font-size:11px;color:var(--dim);font-variant-numeric:tabular-nums;text-align:right}
+  .dtot b{color:var(--txt)}
+  .ddelta{font-size:10.5px;color:#61708a;text-align:right;margin:2px 0 0}
+  .meal{border-top:1px solid #1c2636;padding:7px 0 6px;cursor:pointer}
+  .meal:first-of-type{border-top:none}
+  .mrow{display:flex;gap:8px;align-items:baseline}
+  .slot{flex:0 0 62px;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+  .mname{flex:1;font-size:13.5px;line-height:1.3}
+  .mmac{font-size:10.5px;color:var(--dim);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .panel{display:none;margin:6px 0 2px;padding:9px 10px 10px;background:var(--panel2);border:1px solid var(--line);border-radius:10px}
+  .meal.open .panel{display:block}
+  .batch{font-size:11px;color:var(--gold);margin:0 0 7px}
+  .steps{margin:0 0 10px;padding-left:16px;font-size:12px;color:#c3cddd;line-height:1.45}
+  .steps li{margin-bottom:4px}
+  .ih{display:flex;justify-content:space-between;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:#5f6b80;margin:0 0 3px}
+  .irow{display:flex;align-items:center;gap:6px;padding:4px 0;border-top:1px solid #1b2431}
+  .irow:first-of-type{border-top:none}
+  .ilab{flex:1;font-size:12.5px;line-height:1.25}
+  .igram{width:52px;padding:5px 4px;text-align:right;font-size:12.5px;font-variant-numeric:tabular-nums;
+    color:var(--txt);background:#0c1420;border:1px solid #2b3purple;border:1px solid #2b3648;border-radius:7px}
+  .igram:focus{outline:2px solid var(--gold);outline-offset:0}
+  .u{font-size:10px;color:#5f6b80}
+  .ik{width:38px;text-align:right;font-size:10.5px;color:#7b8aa0;font-variant-numeric:tabular-nums}
+  .idel{width:30px;height:30px;border-radius:8px;border:1px solid #3a2a2a;background:#241a1a;color:var(--red);
+    font-size:15px;line-height:1;display:flex;align-items:center;justify-content:center;padding:0}
+  .addrow{display:flex;gap:6px;margin-top:9px;align-items:center}
+  .addrow select{flex:1;min-width:0;padding:7px 6px;font-size:12px;color:var(--txt);background:#0c1420;border:1px solid #2b3648;border-radius:8px}
+  .addrow input{width:56px;padding:7px 4px;text-align:right;font-size:12.5px;color:var(--txt);background:#0c1420;border:1px solid #2b3648;border-radius:8px}
+  .btn{padding:7px 11px;font-size:12px;font-weight:700;border-radius:8px;border:1px solid #3a4a63;background:#1d2836;color:var(--txt)}
+  .btn.gold{background:#3a2a12;border-color:#6b4a18;color:var(--gold)}
+  .pfoot{display:flex;justify-content:space-between;align-items:center;margin-top:9px;padding-top:8px;border-top:1px solid #1b2431}
+  .ptot{font-size:11px;color:var(--dim);font-variant-numeric:tabular-nums}
+  .ptot b{color:var(--green)}
+  .mini{font-size:10.5px;color:#61708a;background:none;border:none;padding:4px 0;text-decoration:underline}
+  .note{background:var(--panel2);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:10px;padding:10px 12px;margin:14px 0 0;font-size:12px;color:#c2ccdd;line-height:1.45}
   .note b{color:var(--txt)}
-  .note p{margin:0 0 7px} .note p:last-child{margin:0}
-  footer{color:#5f6b80;font-size:10.5px;text-align:center;margin-top:18px}
-</style></head><body><div class="wrap">
-<h1>Two weeks, approved</h1>
-<p class="sub">Rebuilt around your list — carrots, lettuce, oranges and strawberries are gone.</p>
-<div class="band">
-  <div><b>1,448</b><span>calories</span></div>
-  <div><b>126 g</b><span>protein</span></div>
-  <div><b>86 g</b><span>carbs</span></div>
-  <div><b>68 g</b><span>fat</span></div>
+  .note p{margin:0 0 7px}.note p:last-child{margin:0}
+  footer{color:#5f6b80;font-size:10.5px;text-align:center;margin-top:16px}
+</style></head>
+<body><div class="wrap">
+<h1>Two weeks — recipes &amp; macros</h1>
+<p class="sub">Every meal opens into a recipe. Take things out, add things in, the numbers follow.</p>
+<div class="band" id="band">
+  <div><b id="b-k">—</b><span>calories</span></div>
+  <div><b id="b-p">—</b><span>protein</span></div>
+  <div><b id="b-c">—</b><span>carbs</span></div>
+  <div><b id="b-f">—</b><span>fat</span></div>
 </div>
-<p class="hand">A palm of cooked meat is about 120 g, a fist of rice or potato about 110 g, a thumb of oil or butter about 15 g, a small handful of almonds about 20 g — so the grams below are eyeball-able.</p>
-<div class="chips">
-  <span>no seafood</span><span>no tofu</span><span class="out">no carrots</span><span class="out">no lettuce — arugula &amp; spinach only</span>
-  <span class="out">no oranges</span><span class="out">no grapes</span><span class="out">no melon</span><span class="out">no strawberries</span>
-  <span>no apple · peach · pear</span><span class="out">no Greek yogurt</span><span>dairy limited</span><span>beans 1×/week</span><span>no added sugar</span>
-</div>
+<p class="how"><b>Tap a meal</b> to open the recipe. <b>×</b> removes an ingredient. Change the grams and everything recalculates — meal, day, and the average at the top. Your edits save on this phone and stay put; a recipe you edit stays edited everywhere it appears. <button class="mini" id="resetall" style="display:none;margin-top:4px">reset all my edits</button></p>
 
-<h2>Week 1</h2>
-  <div class="day">
-    <div class="dh"><span class="dn">Day 1</span><span class="tot">1,528 kcal</span></div>
-    <div class="row"><span class="slot">Breakfast</span>
-      <span class="nm">Egg muffins (2) + blueberries</span>
-      <span class="port">eggs 100 g, mini sweet peppers 40 g, onion 20 g, lean ground turkey 40 g, olive oil 3 g, blueberries 80 g</span>
-      <span class="mac"><b>315</b> &middot; P25 C17 F17</span></div>
-    <div class="row"><span class="slot">Lunch</span>
-      <span class="nm">Chicken + arugula chopped salad</span>
-      <span class="port">chicken breast 130 g, arugula 60 g, cucumber 60 g, tomato 80 g, olive oil 12 g, almonds 15 g</span>
-      <span class="mac"><b>449</b> &middot; P46 C11 F25</span></div>
-    <div class="row"><span class="slot">Snack</span>
-      <span class="nm">Almonds, small handful</span>
-      <span class="port">almonds 20 g</span>
-      <span class="mac"><b>120</b> &middot; P4 C4 F10</span></div>
-    <div class="row"><span class="slot">Dinner</span>
-      <span class="nm">Baked thighs, broccoli + asparagus, rice</span>
-      <span class="port">chicken thighs 140 g, broccoli 150 g, asparagus 80 g, cooked rice 110 g, olive oil 8 g</span>
-      <span class="mac"><b>534</b> &middot; P43 C45 F20</span></div>
-    <div class="row"><span class="slot">Evening</span>
-      <span class="nm">Grapefruit + almonds</span>
-      <span class="port">grapefruit 120 g, almonds 10 g</span>
-      <span class="mac"><b>110</b> &middot; P3 C15 F5</span></div>
-    <div class="dt">day total &nbsp;&middot;&nbsp; <b>P121</b> &nbsp;C91&nbsp; F79 &nbsp;&middot;&nbsp; 19 g fiber</div>
-  </div>
-  <div class="day">
-    <div class="dh"><span class="dn">Day 2</span><span class="tot">1,488 kcal</span></div>
-    <div class="row"><span class="slot">Breakfast</span>
-      <span class="nm">3-egg scramble, spinach + grapefruit</span>
-      <span class="port">eggs 150 g, spinach 60 g, green pepper 40 g, olive oil 5 g, grapefruit 120 g</span>
-      <span class="mac"><b>331</b> &middot; P22 C18 F20</span></div>
-    <div class="row"><span class="slot">Lunch</span>
-      <span class="nm">Chicken thigh + green beans</span>
-      <span class="port">chicken thighs 130 g, green beans 150 g, olive oil 10 g</span>
-      <span class="mac"><b>368</b> &middot; P35 C10 F21</span></div>
-    <div class="row"><span class="slot">Snack</span>
-      <span class="nm">2 hard-boiled eggs</span>
-      <span class="port">eggs 100 g</span>
-      <span class="mac"><b>143</b> &middot; P13 C1 F10</span></div>
-    <div class="row"><span class="slot">Dinner</span>
-      <span class="nm">Beef & pepper skillet, rice</span>
-      <span class="port">90% ground beef 110 g, mini sweet peppers 90 g, onion 50 g, cooked rice 110 g, olive oil 8 g</span>
-      <span class="mac"><b>510</b> &middot; P36 C41 F22</span></div>
-    <div class="row"><span class="slot">Evening</span>
-      <span class="nm">Turkey bites + cucumber</span>
-      <span class="port">lean ground turkey 60 g, cucumber 100 g</span>
-      <span class="mac"><b>137</b> &middot; P17 C4 F6</span></div>
-    <div class="dt">day total &nbsp;&middot;&nbsp; <b>P122</b> &nbsp;C74&nbsp; F78 &nbsp;&middot;&nbsp; 12 g fiber</div>
-  </div>
-  <div class="day">
-    <div class="dh"><span class="dn">Day 3</span><span class="tot">1,425 kcal</span></div>
-    <div class="row"><span class="slot">Breakfast</span>
-      <span class="nm">Egg muffins (2) + cheddar + pineapple</span>
-      <span class="port">eggs 100 g, mini sweet peppers 40 g, onion 20 g, lean ground turkey 40 g, cheddar 15 g, pineapple 100 g</span>
-      <span class="mac"><b>348</b> &middot; P28 C17 F19</span></div>
-    <div class="row"><span class="slot">Lunch</span>
-      <span class="nm">Spicy chicken salad on mini sweet peppers</span>
-      <span class="port">chicken breast 120 g, mayo 15 g, celery 40 g, hot sauce 20 g, mini sweet peppers 150 g</span>
-      <span class="mac"><b>347</b> &middot; P39 C11 F16</span></div>
-    <div class="row"><span class="slot">Snack</span>
-      <span class="nm">Cheddar + cucumber</span>
-      <span class="port">cheddar 20 g, cucumber 80 g</span>
-      <span class="mac"><b>93</b> &middot; P5 C4 F7</span></div>
-    <div class="row"><span class="slot">Dinner</span>
-      <span class="nm">Turkey chili, light on beans, rice</span>
-      <span class="port">lean ground turkey 90 g, 90% ground beef 40 g, black beans 80 g, mini sweet peppers 80 g, tomato 100 g, cooked rice 80 g</span>
-      <span class="mac"><b>523</b> &middot; P47 C50 F15</span></div>
-    <div class="row"><span class="slot">Evening</span>
-      <span class="nm">Chicken bites + cucumber</span>
-      <span class="port">chicken breast 60 g, cucumber 100 g</span>
-      <span class="mac"><b>114</b> &middot; P19 C4 F2</span></div>
-    <div class="dt">day total &nbsp;&middot;&nbsp; <b>P139</b> &nbsp;C85&nbsp; F59 &nbsp;&middot;&nbsp; 16 g fiber</div>
-  </div>
-  <div class="day">
-    <div class="dh"><span class="dn">Day 4</span><span class="tot">1,427 kcal</span></div>
-    <div class="row"><span class="slot">Breakfast</span>
-      <span class="nm">Egg muffins (2) + blueberries</span>
-      <span class="port">eggs 100 g, mini sweet peppers 40 g, onion 20 g, lean ground turkey 40 g, olive oil 3 g, blueberries 80 g</span>
-      <span class="mac"><b>315</b> &middot; P25 C17 F17</span></div>
-    <div class="row"><span class="slot">Lunch</span>
-      <span class="nm">Lavash wrap with turkey + arugula</span>
-      <span class="port">lavash 45 g, deli turkey 130 g, arugula 30 g, tomato 60 g, mustard 10 g, mayo 8 g, avocado 40 g</span>
-      <span class="mac"><b>404</b> &middot; P26 C35 F18</span></div>
-    <div class="row"><span class="slot">Snack</span>
-      <span class="nm">Almonds, small handful</span>
-      <span class="port">almonds 20 g</span>
-      <span class="mac"><b>120</b> &middot; P4 C4 F10</span></div>
-    <div class="row"><span class="slot">Dinner</span>
-      <span class="nm">Grilled chicken, arugula salad, baked potato</span>
-      <span class="port">chicken breast 140 g, arugula 70 g, cucumber 60 g, tomato 80 g, baked potato 130 g, olive oil 10 g</span>
-      <span class="mac"><b>484</b> &middot; P50 C36 F16</span></div>
-    <div class="row"><span class="slot">Evening</span>
-      <span class="nm">Pineapple + almonds</span>
-      <span class="port">pineapple 100 g, almonds 10 g</span>
-      <span class="mac"><b>105</b> &middot; P3 C14 F5</span></div>
-    <div class="dt">day total &nbsp;&middot;&nbsp; <b>P107</b> &nbsp;C106&nbsp; F67 &nbsp;&middot;&nbsp; 17 g fiber</div>
-  </div>
-  <div class="day">
-    <div class="dh"><span class="dn">Day 5</span><span class="tot">1,427 kcal</span></div>
-    <div class="row"><span class="slot">Breakfast</span>
-      <span class="nm">3-egg scramble, spinach + grapefruit</span>
-      <span class="port">eggs 150 g, spinach 60 g, green pepper 40 g, olive oil 5 g, grapefruit 120 g</span>
-      <span class="mac"><b>331</b> &middot; P22 C18 F20</span></div>
-    <div class="row"><span class="slot">Lunch</span>
-      <span class="nm">Chicken soup with spinach + cauliflower</span>
-      <span class="port">chicken breast 150 g, cauliflower 100 g, green beans 80 g, spinach 60 g, cooked rice 60 g, olive oil 8 g</span>
-      <span class="mac"><b>458</b> &middot; P53 C29 F14</span></div>
-    <div class="row"><span class="slot">Snack</span>
-      <span class="nm">2 hard-boiled eggs</span>
-      <span class="port">eggs 100 g</span>
-      <span class="mac"><b>143</b> &middot; P13 C1 F10</span></div>
-    <div class="row"><span class="slot">Dinner</span>
-      <span class="nm">Pork tenderloin, green beans, potato</span>
-      <span class="port">pork tenderloin 140 g, green beans 150 g, baked potato 120 g, olive oil 8 g</span>
-      <span class="mac"><b>431</b> &middot; P42 C36 F13</span></div>
-    <div class="row"><span class="slot">Evening</span>
-      <span class="nm">Celery sticks + deli turkey</span>
-      <span class="port">celery 80 g, deli turkey 50 g</span>
-      <span class="mac"><b>64</b> &middot; P8 C4 F2</span></div>
-    <div class="dt">day total &nbsp;&middot;&nbsp; <b>P138</b> &nbsp;C87&nbsp; F59 &nbsp;&middot;&nbsp; 18 g fiber</div>
-  </div>
-  <div class="day">
-    <div class="dh"><span class="dn">Day 6</span><span class="tot">1,450 kcal</span></div>
-    <div class="row"><span class="slot">Breakfast</span>
-      <span class="nm">Egg muffins (2) + cheddar + pineapple</span>
-      <span class="port">eggs 100 g, mini sweet peppers 40 g, onion 20 g, lean ground turkey 40 g, cheddar 15 g, pineapple 100 g</span>
-      <span class="mac"><b>348</b> &middot; P28 C17 F19</span></div>
-    <div class="row"><span class="slot">Lunch</span>
-      <span class="nm">Turkey taco bowl, no rice</span>
-      <span class="port">lean ground turkey 140 g, mini sweet peppers 80 g, onion 40 g, salsa 50 g, avocado 50 g, olive oil 5 g</span>
-      <span class="mac"><b>460</b> &middot; P41 C16 F27</span></div>
-    <div class="row"><span class="slot">Snack</span>
-      <span class="nm">Blueberries + cucumber</span>
-      <span class="port">blueberries 80 g, cucumber 100 g</span>
-      <span class="mac"><b>61</b> &middot; P1 C15 F0</span></div>
-    <div class="row"><span class="slot">Dinner</span>
-      <span class="nm">Chicken fajita bowl, one tortilla</span>
-      <span class="port">chicken breast 130 g, mini sweet peppers 90 g, onion 60 g, flour tortilla 40 g, avocado 40 g</span>
-      <span class="mac"><b>445</b> &middot; P46 C34 F14</span></div>
-    <div class="row"><span class="slot">Evening</span>
-      <span class="nm">Turkey bites + cucumber</span>
-      <span class="port">lean ground turkey 60 g, cucumber 100 g</span>
-      <span class="mac"><b>137</b> &middot; P17 C4 F6</span></div>
-    <div class="dt">day total &nbsp;&middot;&nbsp; <b>P134</b> &nbsp;C86&nbsp; F67 &nbsp;&middot;&nbsp; 17 g fiber</div>
-  </div>
-  <div class="day">
-    <div class="dh"><span class="dn">Day 7</span><span class="tot">1,436 kcal</span></div>
-    <div class="row"><span class="slot">Breakfast</span>
-      <span class="nm">Egg muffins (2) + blueberries</span>
-      <span class="port">eggs 100 g, mini sweet peppers 40 g, onion 20 g, lean ground turkey 40 g, olive oil 3 g, blueberries 80 g</span>
-      <span class="mac"><b>315</b> &middot; P25 C17 F17</span></div>
-    <div class="row"><span class="slot">Lunch</span>
-      <span class="nm">Spicy chicken salad on mini sweet peppers</span>
-      <span class="port">chicken breast 120 g, mayo 15 g, celery 40 g, hot sauce 20 g, mini sweet peppers 150 g</span>
-      <span class="mac"><b>347</b> &middot; P39 C11 F16</span></div>
-    <div class="row"><span class="slot">Snack</span>
-      <span class="nm">Almonds, small handful</span>
-      <span class="port">almonds 20 g</span>
-      <span class="mac"><b>120</b> &middot; P4 C4 F10</span></div>
-    <div class="row"><span class="slot">Dinner</span>
-      <span class="nm">Bunless burger, roasted asparagus, potato</span>
-      <span class="port">90% ground beef 130 g, cheddar 15 g, asparagus 150 g, baked potato 100 g, olive oil 6 g</span>
-      <span class="mac"><b>540</b> &middot; P47 C28 F27</span></div>
-    <div class="row"><span class="slot">Evening</span>
-      <span class="nm">Chicken bites + cucumber</span>
-      <span class="port">chicken breast 60 g, cucumber 100 g</span>
-      <span class="mac"><b>114</b> &middot; P19 C4 F2</span></div>
-    <div class="dt">day total &nbsp;&middot;&nbsp; <b>P134</b> &nbsp;C63&nbsp; F73 &nbsp;&middot;&nbsp; 15 g fiber</div>
-  </div>
-
-<h2>Week 2</h2>
-  <div class="day">
-    <div class="dh"><span class="dn">Day 8</span><span class="tot">1,451 kcal</span></div>
-    <div class="row"><span class="slot">Breakfast</span>
-      <span class="nm">3-egg scramble, spinach + grapefruit</span>
-      <span class="port">eggs 150 g, spinach 60 g, green pepper 40 g, olive oil 5 g, grapefruit 120 g</span>
-      <span class="mac"><b>331</b> &middot; P22 C18 F20</span></div>
-    <div class="row"><span class="slot">Lunch</span>
-      <span class="nm">Chicken + arugula chopped salad</span>
-      <span class="port">chicken breast 130 g, arugula 60 g, cucumber 60 g, tomato 80 g, olive oil 12 g, almonds 15 g</span>
-      <span class="mac"><b>449</b> &middot; P46 C11 F25</span></div>
-    <div class="row"><span class="slot">Snack</span>
-      <span class="nm">Blueberries + cucumber</span>
-      <span class="port">blueberries 80 g, cucumber 100 g</span>
-      <span class="mac"><b>61</b> &middot; P1 C15 F0</span></div>
-    <div class="row"><span class="slot">Dinner</span>
-      <span class="nm">Chicken + cauliflower mash, green beans</span>
-      <span class="port">chicken thighs 160 g, cauliflower 200 g, green beans 120 g, butter 5 g, baked potato 100 g</span>
-      <span class="mac"><b>500</b> &middot; P48 C38 F18</span></div>
-    <div class="row"><span class="slot">Evening</span>
-      <span class="nm">Grapefruit + almonds</span>
-      <span class="port">grapefruit 120 g, almonds 10 g</span>
-      <span class="mac"><b>110</b> &middot; P3 C15 F5</span></div>
-    <div class="dt">day total &nbsp;&middot;&nbsp; <b>P120</b> &nbsp;C97&nbsp; F69 &nbsp;&middot;&nbsp; 23 g fiber</div>
-  </div>
-  <div class="day">
-    <div class="dh"><span class="dn">Day 9</span><span class="tot">1,545 kcal</span></div>
-    <div class="row"><span class="slot">Breakfast</span>
-      <span class="nm">Egg muffins (2) + cheddar + pineapple</span>
-      <span class="port">eggs 100 g, mini sweet peppers 40 g, onion 20 g, lean ground turkey 40 g, cheddar 15 g, pineapple 100 g</span>
-      <span class="mac"><b>348</b> &middot; P28 C17 F19</span></div>
-    <div class="row"><span class="slot">Lunch</span>
-      <span class="nm">Beef + zucchini skillet</span>
-      <span class="port">90% ground beef 120 g, zucchini 150 g, tomato 60 g, olive oil 8 g</span>
-      <span class="mac"><b>383</b> &middot; P36 C7 F23</span></div>
-    <div class="row"><span class="slot">Snack</span>
-      <span class="nm">2 hard-boiled eggs</span>
-      <span class="port">eggs 100 g</span>
-      <span class="mac"><b>143</b> &middot; P13 C1 F10</span></div>
-    <div class="row"><span class="slot">Dinner</span>
-      <span class="nm">Baked thighs, broccoli + asparagus, rice</span>
-      <span class="port">chicken thighs 140 g, broccoli 150 g, asparagus 80 g, cooked rice 110 g, olive oil 8 g</span>
-      <span class="mac"><b>534</b> &middot; P43 C45 F20</span></div>
-    <div class="row"><span class="slot">Evening</span>
-      <span class="nm">Turkey bites + cucumber</span>
-      <span class="port">lean ground turkey 60 g, cucumber 100 g</span>
-      <span class="mac"><b>137</b> &middot; P17 C4 F6</span></div>
-    <div class="dt">day total &nbsp;&middot;&nbsp; <b>P137</b> &nbsp;C74&nbsp; F78 &nbsp;&middot;&nbsp; 11 g fiber</div>
-  </div>
-  <div class="day">
-    <div class="dh"><span class="dn">Day 10</span><span class="tot">1,436 kcal</span></div>
-    <div class="row"><span class="slot">Breakfast</span>
-      <span class="nm">Egg muffins (2) + blueberries</span>
-      <span class="port">eggs 100 g, mini sweet peppers 40 g, onion 20 g, lean ground turkey 40 g, olive oil 3 g, blueberries 80 g</span>
-      <span class="mac"><b>315</b> &middot; P25 C17 F17</span></div>
-    <div class="row"><span class="slot">Lunch</span>
-      <span class="nm">Lavash wrap with turkey + arugula</span>
-      <span class="port">lavash 45 g, deli turkey 130 g, arugula 30 g, tomato 60 g, mustard 10 g, mayo 8 g, avocado 40 g</span>
-      <span class="mac"><b>404</b> &middot; P26 C35 F18</span></div>
-    <div class="row"><span class="slot">Snack</span>
-      <span class="nm">Cheddar + cucumber</span>
-      <span class="port">cheddar 20 g, cucumber 80 g</span>
-      <span class="mac"><b>93</b> &middot; P5 C4 F7</span></div>
-    <div class="row"><span class="slot">Dinner</span>
-      <span class="nm">Beef & pepper skillet, rice</span>
-      <span class="port">90% ground beef 110 g, mini sweet peppers 90 g, onion 50 g, cooked rice 110 g, olive oil 8 g</span>
-      <span class="mac"><b>510</b> &middot; P36 C41 F22</span></div>
-    <div class="row"><span class="slot">Evening</span>
-      <span class="nm">Chicken bites + cucumber</span>
-      <span class="port">chicken breast 60 g, cucumber 100 g</span>
-      <span class="mac"><b>114</b> &middot; P19 C4 F2</span></div>
-    <div class="dt">day total &nbsp;&middot;&nbsp; <b>P111</b> &nbsp;C100&nbsp; F66 &nbsp;&middot;&nbsp; 13 g fiber</div>
-  </div>
-  <div class="day">
-    <div class="dh"><span class="dn">Day 11</span><span class="tot">1,446 kcal</span></div>
-    <div class="row"><span class="slot">Breakfast</span>
-      <span class="nm">3-egg scramble, spinach + grapefruit</span>
-      <span class="port">eggs 150 g, spinach 60 g, green pepper 40 g, olive oil 5 g, grapefruit 120 g</span>
-      <span class="mac"><b>331</b> &middot; P22 C18 F20</span></div>
-    <div class="row"><span class="slot">Lunch</span>
-      <span class="nm">Chicken thigh + green beans</span>
-      <span class="port">chicken thighs 130 g, green beans 150 g, olive oil 10 g</span>
-      <span class="mac"><b>368</b> &middot; P35 C10 F21</span></div>
-    <div class="row"><span class="slot">Snack</span>
-      <span class="nm">Almonds, small handful</span>
-      <span class="port">almonds 20 g</span>
-      <span class="mac"><b>120</b> &middot; P4 C4 F10</span></div>
-    <div class="row"><span class="slot">Dinner</span>
-      <span class="nm">Turkey chili, light on beans, rice</span>
-      <span class="port">lean ground turkey 90 g, 90% ground beef 40 g, black beans 80 g, mini sweet peppers 80 g, tomato 100 g, cooked rice 80 g</span>
-      <span class="mac"><b>523</b> &middot; P47 C50 F15</span></div>
-    <div class="row"><span class="slot">Evening</span>
-      <span class="nm">Pineapple + almonds</span>
-      <span class="port">pineapple 100 g, almonds 10 g</span>
-      <span class="mac"><b>105</b> &middot; P3 C14 F5</span></div>
-    <div class="dt">day total &nbsp;&middot;&nbsp; <b>P110</b> &nbsp;C97&nbsp; F72 &nbsp;&middot;&nbsp; 22 g fiber</div>
-  </div>
-  <div class="day">
-    <div class="dh"><span class="dn">Day 12</span><span class="tot">1,376 kcal</span></div>
-    <div class="row"><span class="slot">Breakfast</span>
-      <span class="nm">Egg muffins (2) + cheddar + pineapple</span>
-      <span class="port">eggs 100 g, mini sweet peppers 40 g, onion 20 g, lean ground turkey 40 g, cheddar 15 g, pineapple 100 g</span>
-      <span class="mac"><b>348</b> &middot; P28 C17 F19</span></div>
-    <div class="row"><span class="slot">Lunch</span>
-      <span class="nm">Spicy chicken salad on mini sweet peppers</span>
-      <span class="port">chicken breast 120 g, mayo 15 g, celery 40 g, hot sauce 20 g, mini sweet peppers 150 g</span>
-      <span class="mac"><b>347</b> &middot; P39 C11 F16</span></div>
-    <div class="row"><span class="slot">Snack</span>
-      <span class="nm">Blueberries + cucumber</span>
-      <span class="port">blueberries 80 g, cucumber 100 g</span>
-      <span class="mac"><b>61</b> &middot; P1 C15 F0</span></div>
-    <div class="row"><span class="slot">Dinner</span>
-      <span class="nm">Grilled chicken, arugula salad, baked potato</span>
-      <span class="port">chicken breast 140 g, arugula 70 g, cucumber 60 g, tomato 80 g, baked potato 130 g, olive oil 10 g</span>
-      <span class="mac"><b>484</b> &middot; P50 C36 F16</span></div>
-    <div class="row"><span class="slot">Evening</span>
-      <span class="nm">Turkey bites + cucumber</span>
-      <span class="port">lean ground turkey 60 g, cucumber 100 g</span>
-      <span class="mac"><b>137</b> &middot; P17 C4 F6</span></div>
-    <div class="dt">day total &nbsp;&middot;&nbsp; <b>P135</b> &nbsp;C82&nbsp; F58 &nbsp;&middot;&nbsp; 13 g fiber</div>
-  </div>
-  <div class="day">
-    <div class="dh"><span class="dn">Day 13</span><span class="tot">1,411 kcal</span></div>
-    <div class="row"><span class="slot">Breakfast</span>
-      <span class="nm">Egg muffins (2) + blueberries</span>
-      <span class="port">eggs 100 g, mini sweet peppers 40 g, onion 20 g, lean ground turkey 40 g, olive oil 3 g, blueberries 80 g</span>
-      <span class="mac"><b>315</b> &middot; P25 C17 F17</span></div>
-    <div class="row"><span class="slot">Lunch</span>
-      <span class="nm">Chicken soup with spinach + cauliflower</span>
-      <span class="port">chicken breast 150 g, cauliflower 100 g, green beans 80 g, spinach 60 g, cooked rice 60 g, olive oil 8 g</span>
-      <span class="mac"><b>458</b> &middot; P53 C29 F14</span></div>
-    <div class="row"><span class="slot">Snack</span>
-      <span class="nm">2 hard-boiled eggs</span>
-      <span class="port">eggs 100 g</span>
-      <span class="mac"><b>143</b> &middot; P13 C1 F10</span></div>
-    <div class="row"><span class="slot">Dinner</span>
-      <span class="nm">Pork tenderloin, green beans, potato</span>
-      <span class="port">pork tenderloin 140 g, green beans 150 g, baked potato 120 g, olive oil 8 g</span>
-      <span class="mac"><b>431</b> &middot; P42 C36 F13</span></div>
-    <div class="row"><span class="slot">Evening</span>
-      <span class="nm">Celery sticks + deli turkey</span>
-      <span class="port">celery 80 g, deli turkey 50 g</span>
-      <span class="mac"><b>64</b> &middot; P8 C4 F2</span></div>
-    <div class="dt">day total &nbsp;&middot;&nbsp; <b>P141</b> &nbsp;C86&nbsp; F56 &nbsp;&middot;&nbsp; 17 g fiber</div>
-  </div>
-  <div class="day">
-    <div class="dh"><span class="dn">Day 14</span><span class="tot">1,427 kcal</span></div>
-    <div class="row"><span class="slot">Breakfast</span>
-      <span class="nm">3-egg scramble, spinach + grapefruit</span>
-      <span class="port">eggs 150 g, spinach 60 g, green pepper 40 g, olive oil 5 g, grapefruit 120 g</span>
-      <span class="mac"><b>331</b> &middot; P22 C18 F20</span></div>
-    <div class="row"><span class="slot">Lunch</span>
-      <span class="nm">Chicken + arugula chopped salad</span>
-      <span class="port">chicken breast 130 g, arugula 60 g, cucumber 60 g, tomato 80 g, olive oil 12 g, almonds 15 g</span>
-      <span class="mac"><b>449</b> &middot; P46 C11 F25</span></div>
-    <div class="row"><span class="slot">Snack</span>
-      <span class="nm">Cheddar + cucumber</span>
-      <span class="port">cheddar 20 g, cucumber 80 g</span>
-      <span class="mac"><b>93</b> &middot; P5 C4 F7</span></div>
-    <div class="row"><span class="slot">Dinner</span>
-      <span class="nm">Chicken fajita bowl, one tortilla</span>
-      <span class="port">chicken breast 130 g, mini sweet peppers 90 g, onion 60 g, flour tortilla 40 g, avocado 40 g</span>
-      <span class="mac"><b>445</b> &middot; P46 C34 F14</span></div>
-    <div class="row"><span class="slot">Evening</span>
-      <span class="nm">Grapefruit + almonds</span>
-      <span class="port">grapefruit 120 g, almonds 10 g</span>
-      <span class="mac"><b>110</b> &middot; P3 C15 F5</span></div>
-    <div class="dt">day total &nbsp;&middot;&nbsp; <b>P122</b> &nbsp;C81&nbsp; F71 &nbsp;&middot;&nbsp; 18 g fiber</div>
-  </div>
-
+<div id="days"></div>
 
 <div class="note">
-<p><b>Your two additions are now built in.</b> Spicy chicken salad on mini sweet peppers is a lunch, twice a week. Lavash wrap with turkey and arugula is a lunch, twice a week — the lavash is one 45 g sheet, which is where the extra carbs on those days come from.</p>
-<p><b>Swap within a slot, never across.</b> Any breakfast for any breakfast, any lunch for any lunch, any dinner for any dinner. Options in a slot land within about 60 calories of each other, so a swap never breaks the day. Week 3 is week 1 again.</p>
-<p><b>Protein at every slot, one fist of starch a day, and it lives at dinner.</b> On a run day you take it. Nothing here has added sugar — the sugar number on each day is fruit.</p>
+<p><b>Your meds check:</b> grapefruit is fine with Concerta, B12, vitamin D and iron — the grapefruit warning you've heard is about statins and some blood pressure drugs, which you're not on. Iron actually likes vitamin C, so grapefruit and pineapple help it.</p>
+<p><b>One thing to move:</b> iron and coffee don't get along. Leave an hour between your iron and your morning coffee with milk, or take it at dinner.</p>
+<p><b>Concerta dampens appetite.</b> That's why protein comes first and why the evening slot exists — on a day the meds have killed your appetite, the evening slot is the meal that keeps the day from being a 900-calorie day.</p>
 </div>
 
 <div class="note">
-<p><b>Cafeteria day, nothing packed:</b> two pieces of baked or grilled chicken, double vegetables, skip the roll and the dessert line.</p>
-<p><b>Grapefruit note:</b> it's the one fruit that interferes with a long list of prescriptions. If anything is a daily medication, swap those slots to pineapple.</p>
-<p><b>If the scale hasn't moved after two weeks,</b> tell me before you cut anything — the fix is usually adding calories back, not taking them away.</p>
+<p><b>Swap within a slot, never across.</b> Any breakfast for any breakfast, any lunch for any lunch, any dinner for any dinner. Week 3 is week 1 again.</p>
+<p><b>Carbs sit around 76 g a day</b> with half a lavash sheet and a half-fist of starch at dinner. Drop the starch from any dinner and you'll see the day fall by 15–20 g — that's the number to watch if you want it lower.</p>
 </div>
 
-<footer>Built for Jessica · macros per portion from USDA FoodData Central (SR Legacy)</footer>
-</div></body></html>
+<footer>Macros per 100 g from USDA FoodData Central (SR Legacy) · built for Jessica</footer>
+</div>
+
+<script>
+const DATA = {"ing":{"egg":{"label":"Eggs","group":"Protein","p":12.56,"c":0.72,"f":9.51,"k":143.0,"fib":0.0},"breast":{"label":"Chicken breast","group":"Protein","p":31.02,"c":0.0,"f":3.57,"k":165.0,"fib":0.0},"thigh":{"label":"Chicken thighs","group":"Protein","p":24.76,"c":0.0,"f":8.15,"k":179.0,"fib":0.0},"turkey":{"label":"Lean ground turkey","group":"Protein","p":27.37,"c":0.0,"f":10.4,"k":203.0,"fib":0.0},"beef":{"label":"90% ground beef","group":"Protein","p":28.45,"c":0.0,"f":12.04,"k":230.0,"fib":0.0},"pork":{"label":"Pork tenderloin","group":"Protein","p":26.17,"c":0.0,"f":3.51,"k":143.0,"fib":0.0},"deli_turkey":{"label":"Deli turkey","group":"Protein","p":14.81,"c":2.2,"f":3.77,"k":106.0,"fib":0.0},"broccoli":{"label":"Broccoli","group":"Vegetable","p":2.38,"c":7.18,"f":0.41,"k":35.0,"fib":3.3},"greenbeans":{"label":"Green beans","group":"Vegetable","p":1.83,"c":6.97,"f":0.22,"k":31.0,"fib":2.7},"asparagus":{"label":"Asparagus","group":"Vegetable","p":2.4,"c":4.11,"f":0.22,"k":22.0,"fib":2.0},"cauli":{"label":"Cauliflower","group":"Vegetable","p":1.84,"c":4.11,"f":0.45,"k":23.0,"fib":2.3},"spinach":{"label":"Spinach","group":"Vegetable","p":2.86,"c":3.63,"f":0.39,"k":23.0,"fib":2.2},"arugula":{"label":"Arugula","group":"Vegetable","p":2.58,"c":3.65,"f":0.66,"k":25.0,"fib":1.6},"cucumber":{"label":"Cucumber","group":"Vegetable","p":0.65,"c":3.63,"f":0.11,"k":15.0,"fib":0.5},"tomato":{"label":"Tomato","group":"Vegetable","p":0.88,"c":3.89,"f":0.2,"k":18.0,"fib":1.2},"zucchini":{"label":"Zucchini","group":"Vegetable","p":1.21,"c":3.11,"f":0.32,"k":17.0,"fib":1.0},"onion":{"label":"Onion","group":"Vegetable","p":1.1,"c":9.34,"f":0.1,"k":40.0,"fib":1.7},"pepper_r":{"label":"Mini sweet peppers","group":"Vegetable","p":0.99,"c":6.03,"f":0.3,"k":26.0,"fib":2.1},"pepper_g":{"label":"Green pepper","group":"Vegetable","p":0.86,"c":4.64,"f":0.17,"k":20.0,"fib":1.7},"celery":{"label":"Celery","group":"Vegetable","p":0.69,"c":2.97,"f":0.17,"k":14.0,"fib":1.6},"mushrooms":{"label":"Mushrooms","group":"Vegetable","p":3.09,"c":3.26,"f":0.34,"k":22.0,"fib":1.0},"rice_w":{"label":"Cooked rice","group":"Starch","p":2.69,"c":28.17,"f":0.28,"k":130.0,"fib":0.4},"potato":{"label":"Baked potato","group":"Starch","p":2.63,"c":21.44,"f":0.13,"k":95.0,"fib":2.3},"tortilla":{"label":"Flour tortilla","group":"Starch","p":8.01,"c":49.27,"f":7.58,"k":297.0,"fib":2.4},"lavash":{"label":"Lavash (½ sheet)","group":"Starch","p":9.1,"c":55.7,"f":1.2,"k":275.0,"fib":2.2},"oil":{"label":"Olive oil","group":"Fat","p":0.0,"c":0.0,"f":100.0,"k":884.0,"fib":0.0},"mayo":{"label":"Mayonnaise","group":"Fat","p":0.96,"c":0.57,"f":74.85,"k":680.0,"fib":0.0},"butter":{"label":"Butter","group":"Fat","p":0.85,"c":0.06,"f":81.11,"k":717.0,"fib":0.0},"almond":{"label":"Almonds","group":"Fat","p":20.96,"c":21.01,"f":52.54,"k":598.0,"fib":10.9},"avocado":{"label":"Avocado","group":"Fat","p":2.0,"c":8.53,"f":14.66,"k":160.0,"fib":6.7},"cheddar":{"label":"Cheddar","group":"Dairy","p":22.87,"c":3.37,"f":33.31,"k":403.0,"fib":0.0},"milk":{"label":"Milk","group":"Dairy","p":3.3,"c":4.8,"f":1.98,"k":50.0,"fib":0.0},"blackbeans":{"label":"Black beans","group":"Beans","p":8.86,"c":23.71,"f":0.54,"k":132.0,"fib":8.7},"blueberry":{"label":"Blueberries","group":"Fruit","p":0.74,"c":14.49,"f":0.33,"k":57.0,"fib":2.4},"pineapple":{"label":"Pineapple","group":"Fruit","p":0.55,"c":11.82,"f":0.13,"k":45.0,"fib":0},"grapefruit":{"label":"Grapefruit","group":"Fruit","p":0.77,"c":10.66,"f":0.14,"k":42.0,"fib":1.6},"banana":{"label":"Banana","group":"Fruit","p":1.09,"c":22.84,"f":0.33,"k":89.0,"fib":2.6},"salsa":{"label":"Salsa","group":"Condiment","p":1.52,"c":6.64,"f":0.17,"k":29.0,"fib":1.9},"mustard":{"label":"Mustard","group":"Condiment","p":3.74,"c":5.83,"f":3.34,"k":60.0,"fib":4.0},"hotsauce":{"label":"Hot sauce","group":"Condiment","p":0.51,"c":1.75,"f":0.37,"k":11.0,"fib":0.3}},"meals":{"B1":{"name":"Egg muffins (2) + blueberries","batch":"Makes 6 servings of 2 muffins","items":[["egg",100],["pepper_r",40],["onion",20],["turkey",40],["oil",3],["blueberry",80]],"steps":["Heat the oven to 375°F and spray a 12-cup muffin tin.","Whisk a dozen eggs with a splash of milk, then stir in 240 g diced mini sweet peppers, 120 g chopped onion and 240 g cooked ground turkey.","Fill each cup about three-quarters and bake 18–20 minutes until set. Cool, then keep in the fridge up to five days.","Two muffins is your serving — cold from the fridge or 30 seconds in the microwave."],"mac":{"k":314.7,"p":24.7,"c":16.6,"f":17.1,"fib":3.1}},"B2":{"name":"3-egg scramble, spinach + grapefruit","batch":"One serving, 4 minutes","items":[["egg",150],["spinach",60],["pepper_g",40],["oil",5],["grapefruit",120]],"steps":["Warm the olive oil in a pan over medium-low. Add chopped green pepper and cook 2 minutes.","Add the spinach and let it wilt, then pour in three beaten eggs and stir slowly, 2–3 minutes — take it off while it still looks slightly wet.","Half a grapefruit on the side. Salt and pepper at the end, not the start."],"mac":{"k":330.9,"p":21.8,"c":17.9,"f":19.7,"fib":3.9}},"B3":{"name":"Egg muffins (2) + cheddar + pineapple","batch":"Uses the Sunday muffin batch","items":[["egg",100],["pepper_r",40],["onion",20],["turkey",40],["cheddar",15],["pineapple",100]],"steps":["Same muffin batch as Day 1 — this is the reason you make twelve on Sunday.","Two muffins, 15 g cheddar on top, 20 seconds in the microwave to melt it.","Pineapple on the side, already cut in the fridge."],"mac":{"k":348.1,"p":28.1,"c":17.3,"f":18.9,"fib":1.2}},"L1":{"name":"Chicken + arugula chopped salad","batch":"One serving, 5 minutes","items":[["breast",130],["arugula",60],["cucumber",60],["tomato",80],["oil",12],["almond",15]],"steps":["Cooked chicken breast from the Sunday tray, chopped into bite-size pieces.","Toss with arugula, cucumber and tomato. Dress with a tablespoon of olive oil, a splash of vinegar, salt and pepper.","Almonds on top at the last minute so they stay crunchy. If you pack it the night before, keep the dressing in its own little container."],"mac":{"k":448.7,"p":46.1,"c":10.6,"f":25.1,"fib":3.9}},"L2":{"name":"Turkey taco bowl, no rice","batch":"One serving, 10 minutes","items":[["turkey",140],["pepper_r",80],["onion",40],["salsa",50],["avocado",50],["oil",5]],"steps":["Brown the ground turkey in the oil with the peppers and onion, 6–8 minutes, breaking it up as it goes.","Stir in the salsa and a pinch of cumin or chili powder; cook 2 more minutes.","Pack the avocado separately and add it at work so it doesn't brown."],"mac":{"k":459.7,"p":41.3,"c":16.1,"f":27.3,"fib":6.7}},"L3":{"name":"Chicken thigh + green beans","batch":"One serving, 12 minutes","items":[["thigh",130],["greenbeans",150],["oil",10]],"steps":["Season the thighs and sear 5–6 minutes a side, or use the Sunday tray cold.","Steam the green beans 4 minutes — still bright green, still snaps.","Toss the beans in the olive oil with salt and a little garlic."],"mac":{"k":367.6,"p":34.9,"c":10.5,"f":20.9,"fib":4.1}},"L4":{"name":"Beef + zucchini skillet","batch":"One serving, 12 minutes","items":[["beef",120],["zucchini",150],["tomato",60],["oil",8]],"steps":["Brown the beef in the oil, 5 minutes.","Add sliced zucchini and tomato, cook 6–8 minutes until the zucchini gives but isn't mush.","Salt, pepper, oregano. Good hot, and just as good cold the next day."],"mac":{"k":383.0,"p":36.5,"c":7.0,"f":23.0,"fib":2.2}},"L5":{"name":"Chicken soup with spinach + cauliflower","batch":"Makes 4 servings","items":[["breast",150],["cauli",100],["greenbeans",80],["spinach",60],["rice_w",40],["oil",8]],"steps":["Simmer chicken breast in broth with cauliflower and green beans for 15 minutes.","Shred the chicken, put it back with the spinach and cooked rice; 3 more minutes and it's done.","Make a pot on Sunday, take it twice. It freezes."],"mac":{"k":431.8,"p":52.6,"c":23.1,"f":14.3,"fib":5.9}},"L6":{"name":"Spicy chicken salad on mini sweet peppers","batch":"One serving, 5 minutes if the chicken is cooked","items":[["breast",120],["mayo",15],["celery",40],["hotsauce",20],["pepper_r",150]],"steps":["Shred cooked chicken and mix with mayo, chopped celery, hot sauce, salt and pepper. Hot sauce to taste — start at 20 g and go up.","Pack the salad in one container and the mini peppers whole in another.","At work, scoop the salad into the peppers. Packed separately the peppers stay crisp; mixed together they go soft by noon."],"mac":{"k":346.8,"p":39.2,"c":10.7,"f":16.1,"fib":3.9}},"L7":{"name":"Lavash wrap with turkey + arugula","batch":"One serving, 3 minutes","items":[["lavash",30],["deli_turkey",130],["arugula",30],["tomato",60],["mustard",10],["mayo",8],["avocado",40]],"steps":["Half a lavash sheet. Thin swipe of mayo, then mustard, then the turkey.","Arugula and tomato on top, avocado sliced thin so it spreads instead of sliding.","Roll tight, cut in half, wrap in foil — that's the lunch that survives a bag."],"mac":{"k":363.0,"p":24.5,"c":27.0,"f":17.8,"fib":4.9}},"D1":{"name":"Baked thighs, broccoli + asparagus, rice","batch":"Family dinner, one sheet pan","items":[["thigh",140],["broccoli",150],["asparagus",80],["rice_w",70],["oil",8]],"steps":["Oven to 425°F. Thighs on a sheet pan, seasoned, 30 minutes.","Broccoli and asparagus go on the same pan for the last 18 minutes with the olive oil, salt and pepper.","Rice for the table — you take about half a fist, the family takes a full one."],"mac":{"k":482.4,"p":42.0,"c":33.8,"f":20.4,"fib":6.8}},"D2":{"name":"Beef & pepper skillet, rice","batch":"Family dinner, one pan","items":[["beef",110],["pepper_r",90],["onion",50],["rice_w",70],["oil",8]],"steps":["Brown the beef, then add sliced peppers and onion and cook 8 minutes.","Season with salt, pepper, garlic and a little smoked paprika.","Same pan for everyone; your plate gets more peppers, less rice."],"mac":{"k":458.1,"p":34.6,"c":29.8,"f":21.8,"fib":3.0}},"D3":{"name":"Turkey chili, light on beans, rice","batch":"Makes 6 servings","items":[["turkey",90],["beef",40],["blackbeans",80],["pepper_r",80],["tomato",100],["rice_w",50]],"steps":["Brown the turkey and beef together, then add peppers and cook 5 minutes.","Add crushed tomato, one can of black beans and chili powder; simmer 20 minutes.","Rice on the side, small. Freezes in portions — this is the easiest lunch to have ready."],"mac":{"k":484.1,"p":46.1,"c":41.8,"f":15.2,"fib":10.0}},"D4":{"name":"Grilled chicken, arugula salad, baked potato","batch":"Family dinner","items":[["breast",140],["arugula",70],["cucumber",60],["tomato",80],["potato",90],["oil",10]],"steps":["Chicken 6 minutes a side on a hot pan or grill, rest 5 minutes before slicing.","Arugula, cucumber and tomato with oil and vinegar.","Potato in the microwave, 6 minutes, pricked with a fork — faster than the oven and just as good."],"mac":{"k":445.8,"p":48.7,"c":27.1,"f":15.8,"fib":4.4}},"D5":{"name":"Pork tenderloin, green beans, potato","batch":"Family dinner","items":[["pork",140],["greenbeans",150],["potato",90],["oil",8]],"steps":["Pork tenderloin at 425°F for 25 minutes, rest 5 before slicing — it stays juicy.","Green beans steamed 4 minutes, tossed in oil.","Potatoes in the microwave while the pork rests."],"mac":{"k":402.9,"p":41.7,"c":29.8,"f":13.4,"fib":6.1}},"D6":{"name":"Chicken fajita bowl, one tortilla","batch":"Family dinner","items":[["breast",130],["pepper_r",90],["onion",60],["tortilla",30],["avocado",40]],"steps":["Chicken strips and peppers in a hot pan with fajita seasoning, 8 minutes.","One tortilla for you, avocado on top of the chicken and peppers.","Everyone else gets two tortillas. You get one and double peppers — same dinner, different proportions."],"mac":{"k":415.0,"p":45.1,"c":29.2,"f":13.1,"fib":6.3}},"D7":{"name":"Bunless burger, roasted asparagus, potato","batch":"Family dinner","items":[["beef",130],["cheddar",15],["asparagus",150],["potato",80],["oil",6]],"steps":["Form the patty, salt and pepper, 4 minutes a side. Cheddar on in the last minute with a lid on.","Asparagus at 425°F for 12 minutes with oil and salt.","No bun for you; the family eats theirs."],"mac":{"k":521.5,"p":46.1,"c":23.8,"f":27.1,"fib":4.8}},"D8":{"name":"Chicken + cauliflower mash, green beans","batch":"Family dinner","items":[["thigh",160],["cauli",200],["greenbeans",120],["butter",5],["potato",80]],"steps":["Steam the cauliflower 10 minutes, then mash with butter, salt and pepper — a splash of milk if it needs loosening.","Chicken thighs seared, or from the Sunday tray.","Green beans steamed on the side. The family gets a potato with theirs; you have the mash."],"mac":{"k":481.5,"p":47.6,"c":33.7,"f":18.4,"fib":9.7}},"S1":{"name":"2 hard-boiled eggs","batch":"","items":[["egg",100]],"steps":["Boil a dozen on Sunday, keep them in the fridge. Nine minutes for a set yolk."],"mac":{"k":143.0,"p":12.6,"c":0.7,"f":9.5,"fib":0.0}},"S2":{"name":"Almonds, small handful","batch":"","items":[["almond",20]],"steps":["Pour them into a small bowl. Don't eat from the bag — that's the whole snack rule."],"mac":{"k":119.6,"p":4.2,"c":4.2,"f":10.5,"fib":2.2}},"S3":{"name":"Blueberries + cucumber","batch":"","items":[["blueberry",80],["cucumber",100]],"steps":["Rinse, slice, done."],"mac":{"k":60.6,"p":1.2,"c":15.2,"f":0.4,"fib":2.4}},"S4":{"name":"Cheddar + cucumber","batch":"","items":[["cheddar",20],["cucumber",80]],"steps":["Slice the cheddar thin, cucumber into rounds."],"mac":{"k":92.6,"p":5.1,"c":3.6,"f":6.8,"fib":0.4}},"S5":{"name":"Turkey bites + cucumber","batch":"","items":[["turkey",60],["cucumber",100]],"steps":["Cold cooked ground turkey with cucumber — sounds plain, eats fine at 3 p.m."],"mac":{"k":136.8,"p":17.1,"c":3.6,"f":6.4,"fib":0.5}},"S6":{"name":"Grapefruit + almonds","batch":"","items":[["grapefruit",120],["almond",10]],"steps":["Half a grapefruit, spoon, almonds on the side."],"mac":{"k":110.2,"p":3.0,"c":14.9,"f":5.4,"fib":3.0}},"S7":{"name":"Chicken bites + cucumber","batch":"","items":[["breast",60],["cucumber",100]],"steps":["Cold chicken from the tray, cucumber sliced."],"mac":{"k":114.0,"p":19.3,"c":3.6,"f":2.3,"fib":0.5}},"S8":{"name":"Pineapple + almonds","batch":"","items":[["pineapple",100],["almond",10]],"steps":["Pineapple already cut in the fridge, almonds alongside."],"mac":{"k":104.8,"p":2.6,"c":13.9,"f":5.4,"fib":1.1}},"S9":{"name":"Celery sticks + deli turkey","batch":"","items":[["celery",80],["deli_turkey",50]],"steps":["Roll the turkey around celery sticks — crunch, protein, no bread."],"mac":{"k":64.2,"p":8.0,"c":3.5,"f":2.0,"fib":1.3}}},"days":[{"day":1,"keys":["B1","L1","D1","S2","S6"],"mac":{"k":1476,"p":120,"c":80,"f":78,"fib":19}},{"day":2,"keys":["B2","L3","D2","S1","S5"],"mac":{"k":1436,"p":121,"c":63,"f":78,"fib":12}},{"day":3,"keys":["B3","L6","D3","S4","S7"],"mac":{"k":1386,"p":138,"c":77,"f":59,"fib":16}},{"day":4,"keys":["B1","L7","D4","S2","S8"],"mac":{"k":1348,"p":105,"c":89,"f":67,"fib":16}},{"day":5,"keys":["B2","L5","D5","S1","S9"],"mac":{"k":1373,"p":137,"c":75,"f":59,"fib":17}},{"day":6,"keys":["B3","L2","D6","S3","S5"],"mac":{"k":1420,"p":133,"c":81,"f":66,"fib":17}},{"day":7,"keys":["B1","L6","D7","S2","S7"],"mac":{"k":1417,"p":134,"c":59,"f":73,"fib":14}},{"day":8,"keys":["B2","L1","D8","S3","S6"],"mac":{"k":1432,"p":120,"c":92,"f":69,"fib":23}},{"day":9,"keys":["B3","L4","D1","S1","S5"],"mac":{"k":1493,"p":136,"c":62,"f":78,"fib":11}},{"day":10,"keys":["B1","L7","D2","S4","S7"],"mac":{"k":1342,"p":108,"c":81,"f":66,"fib":12}},{"day":11,"keys":["B2","L3","D3","S2","S8"],"mac":{"k":1407,"p":110,"c":88,"f":72,"fib":21}},{"day":12,"keys":["B3","L6","D4","S3","S5"],"mac":{"k":1338,"p":134,"c":74,"f":58,"fib":12}},{"day":13,"keys":["B1","L5","D5","S1","S9"],"mac":{"k":1357,"p":140,"c":74,"f":56,"fib":16}},{"day":14,"keys":["B2","L1","D6","S4","S6"],"mac":{"k":1397,"p":121,"c":76,"f":70,"fib":18}}]};
+const ING = DATA.ing, MEALS = DATA.meals, DAYS = DATA.days;
+const LS = 'jessica-meals-v2';
+let over = {};
+try { over = JSON.parse(localStorage.getItem(LS) || '{}') || {}; } catch(e) { over = {}; }
+
+function items(id){ return over[id] ? over[id].map(x => [x[0], x[1]]) : MEALS[id].items.map(x => [x[0], x[1]]); }
+function macOf(its){
+  let t = {k:0,p:0,c:0,f:0};
+  its.forEach(([k,g]) => { const n = ING[k]; if(!n) return; const f = (+g||0)/100;
+    t.k += n.k*f; t.p += n.p*f; t.c += n.c*f; t.f += n.f*f; });
+  return t;
+}
+function macOfMeal(id){ return macOf(items(id)); }
+function save(){ try { localStorage.setItem(LS, JSON.stringify(over)); } catch(e) {} }
+const r0 = n => Math.round(n);
+const fmt = n => r0(n).toLocaleString();
+
+function totalsForDay(d){ let t={k:0,p:0,c:0,f:0}; d.keys.forEach(id=>{ const m=macOfMeal(id); for(const q in t) t[q]+=m[q]; }); return t; }
+
+function buildDays(){
+  const host = document.getElementById('days');
+  let html = '';
+  [['Week 1', DAYS.slice(0,7)], ['Week 2', DAYS.slice(7)]].forEach(([label, week]) => {
+    html += '<h2>' + label + '</h2>';
+    week.forEach(d => {
+      const base = totalsForDay(d);
+      html += '<div class="day" data-day="' + d.day + '" data-ids="' + d.keys.join(',') + '" data-base="' + r0(base.k) + '">';
+      html += '<div class="dh"><span class="dn">Day ' + d.day + '</span><span class="dtot"></span></div>';
+      d.keys.forEach((id, i) => {
+        html += '<div class="meal" data-mid="' + id + '">' +
+          '<div class="mrow"><span class="slot">' + SLOTS[i] + '</span><span class="mname">' + MEALS[id].name + '</span><span class="mmac"></span></div>' +
+          '<div class="panel"></div></div>';
+      });
+      html += '<div class="ddelta"></div></div>';
+    });
+  });
+  host.innerHTML = html;
+}
+const SLOTS = ['Breakfast','Lunch','Dinner','Snack','Evening'];
+const SLOT_ORDER = {0:'Breakfast',1:'Lunch',2:'Dinner',3:'Snack',4:'Evening'};
+
+function panelHTML(id){
+  const m = MEALS[id], its = items(id);
+  let html = '';
+  if (m.batch) html += '<p class="batch">' + m.batch + '</p>';
+  if (m.steps && m.steps.length) html += '<ol class="steps">' + m.steps.map(s => '<li>' + s + '</li>').join('') + '</ol>';
+  html += '<div class="ih"><span>Ingredient</span><span>g &nbsp; kcal</span></div>';
+  its.forEach(([k, g], i) => {
+    const n = ING[k] || {label:k, k:0};
+    html += '<div class="irow"><span class="ilab">' + n.label + '</span>' +
+      '<input class="igram" type="number" inputmode="numeric" min="0" step="5" value="' + g + '" data-i="' + i + '">' +
+      '<span class="u">g</span><span class="ik">' + r0(n.k*g/100) + '</span>' +
+      '<button class="idel" data-i="' + i + '" aria-label="Remove ' + n.label + '">×</button></div>';
+  });
+  html += '<div class="addrow"><select class="addsel">' + selectOptions() + '</select>' +
+    '<input class="addg" type="number" inputmode="numeric" value="50" min="1" step="5"><button class="btn gold addbtn">Add</button></div>';
+  html += '<div class="pfoot"><span class="ptot"></span>' + (over[id] ? '<button class="mini mreset">reset this recipe</button>' : '') + '</div>';
+  return html;
+}
+
+function selectOptions(){
+  const groups = {};
+  Object.keys(ING).forEach(k => { const g = ING[k].group; (groups[g] = groups[g] || []).push(k); });
+  const order = ['Protein','Vegetable','Starch','Fat','Dairy','Beans','Fruit','Condiment'];
+  return order.filter(g => groups[g]).map(g =>
+    '<optgroup label="' + g + '">' + groups[g].map(k => '<option value="' + k + '">' + ING[k].label + '</option>').join('') + '</optgroup>'
+  ).join('');
+}
+
+function refreshPanel(mealEl){
+  const id = mealEl.dataset.mid;
+  mealEl.querySelector('.panel').innerHTML = panelHTML(id);
+  const m = macOfMeal(id);
+  mealEl.querySelector('.panel .ptot').innerHTML = 'this meal &nbsp;<b>' + r0(m.k) + '</b> kcal · P' + r0(m.p) + ' C' + r0(m.c) + ' F' + r0(m.f);
+}
+
+function recalc(){
+  document.querySelectorAll('.meal').forEach(el => {
+    const m = macOfMeal(el.dataset.mid);
+    el.querySelector('.mmac').textContent = r0(m.k) + ' · P' + r0(m.p) + ' C' + r0(m.c) + ' F' + r0(m.f);
+    if (el.classList.contains('open')) {
+      const pt = el.querySelector('.ptot');
+      if (pt) pt.innerHTML = 'this meal &nbsp;<b>' + r0(m.k) + '</b> kcal · P' + r0(m.p) + ' C' + r0(m.c) + ' F' + r0(m.f);
+    }
+  });
+  let sum = {k:0,p:0,c:0,f:0};
+  document.querySelectorAll('.day').forEach(el => {
+    const ids = el.dataset.ids.split(',');
+    let t = {k:0,p:0,c:0,f:0};
+    ids.forEach(id => { const m = macOfMeal(id); for (const q in t) t[q] += m[q]; });
+    el.querySelector('.dtot').innerHTML = '<b>' + fmt(t.k) + '</b> kcal · P' + r0(t.p) + ' C' + r0(t.c) + ' F' + r0(t.f);
+    const d = r0(t.k) - (+el.dataset.base);
+    el.querySelector('.ddelta').textContent = d === 0 ? '' : (d > 0 ? '+' + d + ' kcal vs plan' : d + ' kcal vs plan');
+    for (const q in sum) sum[q] += t[q];
+  });
+  document.getElementById('b-k').textContent = fmt(sum.k/14);
+  document.getElementById('b-p').textContent = r0(sum.p/14) + ' g';
+  document.getElementById('b-c').textContent = r0(sum.c/14) + ' g';
+  document.getElementById('b-f').textContent = r0(sum.f/14) + ' g';
+}
+
+document.addEventListener('click', e => {
+  const meal = e.target.closest('.meal');
+  if (!meal) return;
+  const id = meal.dataset.mid;
+
+  if (e.target.classList.contains('idel')) {
+    e.stopPropagation();
+    const i = +e.target.dataset.i, its = items(id);
+    its.splice(i, 1); over[id] = its; save(); refreshPanel(meal); recalc(); return;
+  }
+  if (e.target.classList.contains('mreset')) {
+    e.stopPropagation();
+    delete over[id]; save(); refreshPanel(meal); recalc(); return;
+  }
+  if (e.target.classList.contains('addbtn')) {
+    e.stopPropagation();
+    const sel = meal.querySelector('.addsel'), g = meal.querySelector('.addg');
+    const its = items(id);
+    const k = sel.value, grams = Math.max(1, +g.value || 0);
+    const hit = its.findIndex(x => x[0] === k);
+    if (hit > -1) its[hit][1] = +its[hit][1] + grams; else its.push([k, grams]);
+    over[id] = its; save(); refreshPanel(meal); recalc();
+    meal.querySelector('.addsel').focus(); return;
+  }
+  if (e.target.classList.contains('igram') || e.target.tagName === 'SELECT' || e.target.classList.contains('addg')) return;
+  meal.classList.toggle('open');
+  if (meal.classList.contains('open')) { refreshPanel(meal); recalc(); }
+});
+
+document.addEventListener('input', e => {
+  if (!e.target.classList.contains('igram')) return;
+  const meal = e.target.closest('.meal'), id = meal.dataset.mid, i = +e.target.dataset.i;
+  const its = items(id);
+  its[i][1] = Math.max(0, +e.target.value || 0);
+  over[id] = its; save();
+  const n = ING[its[i][0]];
+  const ikEl = e.target.parentNode.querySelector('.ik');
+  if (ikEl) ikEl.textContent = r0(n.k * its[i][1] / 100);
+  recalc();
+});
+
+document.addEventListener('click', e => {
+  if (e.target.id === 'resetall') {
+    if (confirm('Put every recipe back the way it started?')) { over = {}; save(); location.reload(); }
+  }
+});
+
+buildDays();
+recalc();
+const ra = document.getElementById('resetall');
+if (ra && Object.keys(over).length) ra.style.display = 'inline';
+</script>
+</body></html>
