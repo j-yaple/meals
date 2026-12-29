@@ -676,4 +676,29 @@ recalc();
 const ra = document.getElementById('resetall');
 if (ra && Object.keys(over).length) ra.style.display = 'inline';
 </script>
+<script>
+/* ---------- catches a stale copy of the page ----------
+   If the file on the server has changed since this copy was
+   saved, reload once by itself. One pull-down is always enough. */
+(function () {
+  var KEY = 'jessica-etag-v1';
+  function check() {
+    try {
+      fetch('index.html?_=' + Date.now(), { method: 'HEAD', cache: 'no-store' })
+        .then(function (r) {
+          var tag = r.headers.get('etag') || r.headers.get('last-modified') || '';
+          if (!tag) return;
+          var seen = localStorage.getItem(KEY);
+          localStorage.setItem(KEY, tag);
+          if (seen && seen !== tag && !sessionStorage.getItem(KEY + '-jumped')) {
+            sessionStorage.setItem(KEY + '-jumped', '1');
+            location.replace(location.pathname + '?fresh=' + Date.now());
+          }
+        })
+        .catch(function () {});
+    } catch (e) {}
+  }
+  if (location.protocol === 'http:' || location.protocol === 'https:') check();
+})();
+</script>
 </body></html>
